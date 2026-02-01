@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Noni 💖</title>
+
+<!-- خط رومانسي -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Dancing Script', cursive;
+  background: linear-gradient(180deg,#ffd6e8,#fff);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Animated hearts/stars */
+.star, .heart-bg {
+  position: fixed; z-index: 0;
+  font-size: 16px;
+  opacity: 0.7;
+  animation: float linear infinite;
+}
+@keyframes float { 0%{top:-10%}100%{top:110%}}
+
+/* Kitty image */
+.kitty {
+  width: 200px; margin:20px auto; display:block;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {0%,100%{transform: translateY(0);}50%{transform:translateY(-12px);}}
+
+/* Titles */
+h1 {color:#ff4f9a;font-size:38px;margin-top:20px;}
+h2 {color:#ff69b4;font-size:26px;margin-top:10px;}
+
+/* Buttons */
+.buttons {position: relative;height:180px;margin-bottom:20px;}
+button {
+  padding:12px 30px;font-size:20px;border-radius:30px;
+  border:none;cursor:pointer;
+}
+#yes {background:#ff69b4;color:white;}
+#no {background:#ddd;position:absolute;left:55%;top:50px;}
+
+/* Final message */
+#finalMessage {
+  display:none;font-size:24px;color:#ff4f9a;margin-top:15px;
+}
+
+/* Wax seal */
+.seal {font-size:50px;position:fixed;bottom:10px;right:10px;cursor:pointer;}
+
+/* Countdown */
+#countdown {
+  font-size:22px;color:#ff4f9a;margin-top:6px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Noni 💕</h1>
+<h2>Will you be my Valentine? 🥺💖</h2>
+
+<img src="hello-kitty.png" class="kitty" alt="Hello Kitty">
+
+<div class="buttons">
+  <button id="yes" onclick="yesClicked()">YES 💕</button>
+  <button id="no" onmouseover="moveNo()">NO 😳</button>
+</div>
+
+<div id="finalMessage">
+  💖 Noni, you’re my Valentine! 😽💋<br>
+  I cherish every moment with you 🥰💫
+</div>
+
+<div class="seal" onclick="alert('💌 Sealed with love!')">🕯️</div>
+<div id="countdown"></div>
+
+<!-- موسيقى خارجية -->
+<audio id="music" loop>
+  <source src="be my baby music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// تشغيل الموسيقى عند أول نقرة على الصفحة
+document.body.addEventListener('click', () => {
+  const music = document.getElementById('music');
+  if (music.paused) {
+    music.play();
+  }
+}, {once: true});
+
+// NO button يهرب
+function moveNo() {
+  const no = document.getElementById("no");
+  no.style.left = Math.random()*70+"vw";
+  no.style.top = Math.random()*30+"vh";
+}
+
+// YES clicked
+function yesClicked() {
+  document.getElementById("finalMessage").style.display="block";
+  heartsRain();
+  kisses();
+  romanticPoem();
+}
+
+// Hearts rain
+function heartsRain() {
+  for(let i=0;i<30;i++){
+    const h=document.createElement("div");
+    h.className="heart-bg"; h.innerHTML="💗";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=Math.random()*20+20+"px";
+    h.style.animationDuration=Math.random()*3+3+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+
+// Kisses
+function kisses() {
+  for(let i=0;i<15;i++){
+    const k=document.createElement("div");
+    k.className="heart-bg"; k.innerHTML="💋";
+    k.style.left=Math.random()*100+"%";
+    k.style.top=Math.random()*100+"%";
+    document.body.appendChild(k);
+    setTimeout(()=>k.remove(),1500);
+  }
+}
+
+// Romantic poem
+function romanticPoem() {
+  setTimeout(() => {
+    alert("🌸 My sweet Noni, my heart beats for you every day 💖");
+  },800);
+}
+
+// Countdown timer
+const countDate=new Date("2026-02-14 00:00:00").getTime();
+setInterval(()=>{
+  const now=new Date().getTime();
+  const gap=countDate-now;
+  const days=Math.floor(gap/(1000*60*60*24));
+  const hrs=Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+  const mins=Math.floor((gap%(1000*60*60))/(1000*60));
+  const secs=Math.floor((gap%(1000*60))/1000);
+  document.getElementById("countdown").innerText=`💖 ${days}d ${hrs}h ${mins}m ${secs}s until Valentine 💖`;
+},1000);
+
+// background stars
+for(let i=0;i<50;i++){
+  const s=document.createElement("div");
+  s.className="star"; s.innerHTML="⭐";
+  s.style.left=Math.random()*100+"%";
+  s.style.fontSize=Math.random()*20+10+"px";
+  s.style.animationDuration=Math.random()*5+5+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
